@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anastasija Temova — Robotics &amp; Software Engineer</title>
+<meta name="description" content="Anastasija Temova — Computer Science undergraduate and software/systems engineer working at the intersection of robotics software, backend infrastructure, and simulation. Based in Slovenia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#030405;
+    --panel:#06090f;
+    --panel-2:#070c12;
+    --line:#081118;
+    --line-soft:#09101a;
+    --ink:#ffffff;
+    --mute:#9acfc4;
+    --dim:#5c7d70;
+    --teal:#3cff4d;
+    --teal-dim:#1a8f40;
+    --neon:#3cff4d;
+    --neon-dim:#1a8f40;
+    --amber:#f4b05e;
+    --coral:#f3657b;
+    --blue:#5fa5ff;
+    --violet:#9a7cff;
+    --r:12px;
+    --maxw:1080px;
+    --display:"Space Grotesk",sans-serif;
+    --body:"IBM Plex Sans",sans-serif;
+    --mono:"IBM Plex Mono",monospace;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:radial-gradient(circle at top left, rgba(60,255,77,.08), transparent 20%),
+                radial-gradient(circle at bottom right, rgba(255,255,255,.04), transparent 18%),
+                var(--void);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* ambient glow */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:
+      radial-gradient(circle at top left, rgba(60,255,77,.08), transparent 30%),
+      radial-gradient(circle at bottom right, rgba(255,255,255,.05), transparent 24%);
+    background-size:100% 100%,100% 100%;
+    opacity:.48;
+    mask-image:radial-gradient(ellipse 100% 80% at 50% 0%,#000 35%,transparent 85%);
+    -webkit-mask-image:radial-gradient(ellipse 100% 80% at 50% 0%,#000 35%,transparent 85%);
+    pointer-events:none;
+    z-index:0;
+  }
+  /* faint CRT scanlines for a futuristic HUD feel */
+  body::after{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:repeating-linear-gradient(0deg, rgba(60,255,77,.022) 0 1px, transparent 1px 5px);
+    opacity:.6;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--teal);color:var(--void)}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  .wrap-wide{max-width:1340px}
+  section{padding:84px 0;position:relative;z-index:1}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:.72rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--neon);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";width:26px;height:1px;background:var(--teal);opacity:.6;
+  }
+  .eyebrow::after{
+    content:"";width:7px;height:13px;background:var(--neon);
+    box-shadow:0 0 8px var(--neon);
+    animation:caret 1.1s steps(1) infinite;
+  }
+  @keyframes caret{50%{opacity:0}}
+  h2.section-title{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(1.6rem,3.4vw,2.3rem);
+    letter-spacing:-.02em;
+    line-height:1.1;
+    margin-bottom:14px;
+  }
+  .section-sub{color:var(--mute);max-width:54ch;margin-bottom:46px}
+
+  nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(12px);
+    background:rgba(10,15,24,.72);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:14px 28px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{font-family:var(--mono);font-size:.9rem;letter-spacing:.04em;display:flex;align-items:center;gap:9px}
+  .brand b{font-weight:600;color:var(--ink)}
+  .brand .slash{color:var(--teal)}
+  .pulse{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 var(--teal);animation:pulse 2.4s infinite}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(52,216,200,.5)}
+    70%{box-shadow:0 0 0 7px rgba(52,216,200,0)}
+    100%{box-shadow:0 0 0 0 rgba(52,216,200,0)}
+  }
+  .nav-links{display:flex;gap:26px;font-family:var(--mono);font-size:.8rem;color:var(--mute)}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  .hero{position:relative;padding-top:96px;padding-bottom:64px;min-height:88vh;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 20% 20%, rgba(60,255,77,.08), transparent 24%), radial-gradient(circle at 80% 0%, rgba(255,255,255,.06), transparent 18%);}
+  .hero .wrap{z-index:3}
+  .hero-robot{position:absolute;right:2.5%;top:50%;transform:translateY(-50%);width:min(38vw, 360px);max-height:88vh;pointer-events:none;z-index:2;animation:floatbot 5.5s ease-in-out infinite;}
+  .hero-robot svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55)) drop-shadow(0 0 36px rgba(60,255,77,.20));}
+  @keyframes floatbot{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 14px))}}
+  .r-glow{animation:rglow 2.6s ease-in-out infinite}
+  @keyframes rglow{0%,100%{opacity:1}50%{opacity:.7}}
+  @media(max-width:880px){.hero-robot{display:none}}
+  .status-line{
+    font-family:var(--mono);font-size:.78rem;color:var(--mute);
+    display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:30px;
+  }
+  .status-line .live{color:var(--teal);display:inline-flex;align-items:center;gap:7px}
+  .status-line .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:blink 1.6s steps(1) infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .status-line .sep{color:var(--line)}
+  h1{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(2.6rem,7vw,4.7rem);
+    line-height:1.02;
+    letter-spacing:-.035em;
+    margin-bottom:22px;
+    text-shadow:0 0 20px rgba(49,255,221,.12);
+  }
+  h1 .accent{
+    background:linear-gradient(90deg,#3cff4d,#bdffc8,#3cff4d);
+    background-size:200% 100%;
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;
+    animation:sheen 6s linear infinite;
+  }
+  @keyframes sheen{0%{background-position:0 0}100%{background-position:200% 0}}
+  .tagline{font-size:clamp(1.05rem,2.3vw,1.32rem);color:var(--ink);max-width:40ch;font-weight:400;margin-bottom:18px}
+  .lede{color:var(--mute);max-width:58ch;margin-bottom:38px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{
+    font-family:var(--mono);font-size:.85rem;
+    padding:13px 22px;border-radius:8px;
+    display:inline-flex;align-items:center;gap:10px;
+    transition:transform .15s,background .2s,border-color .2s,color .2s;
+  }
+  .btn-primary{background:linear-gradient(135deg,rgba(60,255,77,1),rgba(81,232,114,0.95));color:var(--void);font-weight:700;box-shadow:0 18px 50px rgba(60,255,77,.18);animation:btnglow 3.4s ease-in-out infinite}
+  @keyframes btnglow{0%,100%{box-shadow:0 14px 44px rgba(60,255,77,.16)}50%{box-shadow:0 16px 60px rgba(60,255,77,.36)}}
+  .btn-primary:hover{transform:translateY(-2px);background:linear-gradient(135deg,rgba(60,255,77,.95),rgba(81,232,114,.95));}
+  .btn-ghost{border:1px solid rgba(255,255,255,.12);color:var(--ink);backdrop-filter:blur(6px);}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+  .btn .arr{transition:transform .2s}
+  .btn:hover .arr{transform:translateX(3px)}
+
+  .instruments{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line-soft);border:1px solid var(--line-soft);border-radius:var(--r);overflow:hidden;
+  }
+  .inst{background:var(--panel-2);padding:22px 22px;position:relative}
+  .inst::before{content:"";position:absolute;top:0;left:22px;width:24px;height:2px;background:var(--neon);opacity:.55;box-shadow:0 0 8px var(--neon)}
+  .inst .k{font-family:var(--mono);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:9px}
+  .inst .v{font-family:var(--display);font-size:1.05rem;color:var(--ink);font-weight:500;line-height:1.3}
+  .inst .v small{color:var(--teal);font-family:var(--mono);font-size:.85rem;font-weight:400}
+  @media(min-width:761px){.inst .v{white-space:nowrap}}
+  @media(max-width:760px){.instruments{grid-template-columns:repeat(2,1fr)}}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .card{
+    background:linear-gradient(180deg, rgba(13,22,34,.96), rgba(9,14,27,.98));border:1px solid rgba(49,255,221,.12);border-radius:var(--r);
+    padding:22px 22px 20px;display:flex;flex-direction:column;
+    transition:border-color .25s,transform .25s,background .25s,box-shadow .25s;position:relative;overflow:hidden;
+  }
+
+  .card::before,.card::after{content:"";position:absolute;width:14px;height:14px;border-color:var(--neon);opacity:0;transition:opacity .25s}
+  .card::before{top:9px;left:9px;border-top:1.5px solid;border-left:1.5px solid}
+  .card::after{bottom:9px;right:9px;border-bottom:1.5px solid;border-right:1.5px solid}
+  .card:hover::before,.card:hover::after{opacity:.85}
+  .card:hover{border-color:var(--neon);transform:translateY(-3px);background:linear-gradient(180deg, rgba(12,22,34,.95), rgba(6,10,16,1));box-shadow:0 24px 80px rgba(60,255,77,.14)}
+  .card .topic{font-family:var(--mono);font-size:.74rem;color:var(--mute);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .card:hover .topic{color:var(--teal)}
+  .card .topic .ld{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .25s}
+  .card:hover .topic .ld{background:var(--teal);box-shadow:0 0 8px var(--neon)}
+  .card h4{font-family:var(--display);font-size:1.12rem;font-weight:600;letter-spacing:-.01em;margin-bottom:9px;line-height:1.25}
+  .card p{color:var(--mute);font-size:.9rem;flex-grow:1;margin-bottom:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+  .chip{font-family:var(--mono);font-size:.68rem;color:var(--mute);border:1px solid rgba(60,255,77,.16);border-radius:6px;padding:4px 9px;background:rgba(60,255,77,.05)}
+  .card .open{font-family:var(--mono);font-size:.78rem;color:var(--mute);display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+  .card:hover .open{color:var(--teal)}
+  .card .open .arr{transition:transform .2s}
+  .card:hover .open .arr{transform:translate(2px,-2px)}
+
+  .matrix{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:var(--r);overflow:hidden}
+  @media(max-width:720px){.matrix{grid-template-columns:1fr}}
+  .mrow{background:var(--panel-2);padding:22px 24px}
+  .mrow .mh{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:14px;display:flex;align-items:center;gap:9px}
+  .mrow .mh .ix{color:var(--dim)}
+  .mrow .items{display:flex;flex-wrap:wrap;gap:8px}
+  .mrow .items span{font-size:.86rem;color:var(--ink);font-family:var(--mono)}
+  .mrow .items span::after{content:"·";color:var(--dim);margin-left:8px}
+  .mrow .items span:last-child::after{content:""}
+
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:720px){.duo{grid-template-columns:1fr}}
+  .info-panel{background:var(--panel-2);border:1px solid var(--line-soft);border-radius:var(--r);padding:28px}
+  .info-panel h3{font-family:var(--display);font-size:1.15rem;font-weight:600;margin-bottom:18px}
+  .info-panel ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .info-panel li{color:var(--mute);font-size:.93rem;display:flex;gap:11px;align-items:flex-start}
+  .info-panel li::before{content:"—";color:var(--teal);flex-shrink:0}
+
+  .contact{border-top:1px solid var(--line-soft)}
+  .contact-card{
+    border:1px solid var(--line);border-radius:14px;
+    background:linear-gradient(180deg,var(--panel) 0%,var(--panel-2) 100%);
+    padding:48px 40px;text-align:center;position:relative;overflow:hidden;
+    box-shadow:inset 0 1px 0 rgba(60,255,77,.16), 0 0 70px rgba(60,255,77,.05);
+  }
+  .contact-card::before{
+    content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:120px;height:2px;background:var(--neon);box-shadow:0 0 14px var(--neon);opacity:.8;
+  }
+  .contact-card h2{font-family:var(--display);font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:600;letter-spacing:-.025em;margin-bottom:14px}
+  .contact-card p{color:var(--mute);max-width:46ch;margin:0 auto 30px}
+  .contact-links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+
+  footer{padding:30px 0;border-top:1px solid var(--line-soft)}
+  .foot-inner{display:flex;justify-content:center;text-align:center;font-family:var(--mono);font-size:.78rem;color:var(--dim);letter-spacing:.04em}
+
+  :focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand"><span class="pulse"></span><b>A. Temova</b><span class="slash">//</span> robotics&nbsp;systems</div>
+    <div class="nav-links">
+      <a href="#work">work</a>
+      <a href="#stack">stack</a>
+      <a href="#about">about</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-robot" aria-hidden="true">
+    <svg viewBox="0 -40 260 412" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Friendly robot mascot">
+      <defs>
+        <linearGradient id="bodyMetal" x1="0" y1="0" x2="0.16" y2="1">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset="0.12" stop-color="#eef3f8"/>
+          <stop offset="0.42" stop-color="#cdd7e1"/>
+          <stop offset="0.66" stop-color="#9ba7b4"/>
+          <stop offset="0.86" stop-color="#7d8997"/>
+          <stop offset="1" stop-color="#a4aeba"/>
+        </linearGradient>
+        <linearGradient id="rod" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#9aa5b2"/>
+          <stop offset="0.5" stop-color="#e9eef3"/>
+          <stop offset="1" stop-color="#828e9c"/>
+        </linearGradient>
+        <radialGradient id="joint" cx="0.35" cy="0.3" r="0.85">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset="0.5" stop-color="#c3ccd6"/>
+          <stop offset="1" stop-color="#6f7a88"/>
+        </radialGradient>
+        <radialGradient id="eye" cx="0.4" cy="0.34" r="0.78">
+          <stop offset="0" stop-color="#f4fff6"/>
+          <stop offset="0.28" stop-color="#aaffb8"/>
+          <stop offset="0.62" stop-color="#3cff4d"/>
+          <stop offset="0.85" stop-color="#13a531"/>
+          <stop offset="1" stop-color="#0a5c1c"/>
+        </radialGradient>
+        <radialGradient id="screen" cx="0.5" cy="0.38" r="0.85">
+          <stop offset="0" stop-color="#d6ffdd"/>
+          <stop offset="0.5" stop-color="#4dff5e"/>
+          <stop offset="0.82" stop-color="#15a531"/>
+          <stop offset="1" stop-color="#0a4a18"/>
+        </radialGradient>
+        <radialGradient id="tip" cx="0.42" cy="0.36" r="0.72">
+          <stop offset="0" stop-color="#f4fff6"/>
+          <stop offset="0.5" stop-color="#5dff6e"/>
+          <stop offset="1" stop-color="#0c7a23"/>
+        </radialGradient>
+        <linearGradient id="faceGlass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#19222e"/>
+          <stop offset="1" stop-color="#0a0f15"/>
+        </linearGradient>
+        <filter id="soft" x="-70%" y="-70%" width="240%" height="240%">
+          <feGaussianBlur stdDeviation="5"/>
+        </filter>
+      </defs>
+
+      <!-- ground shadow -->
+      <ellipse cx="130" cy="346" rx="80" ry="12" fill="#000" opacity="0.38" filter="url(#soft)"/>
+
+      <!-- ANTENNA -->
+      <path d="M150 74 Q168 44 177 24" stroke="url(#rod)" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="150" cy="74" r="5" fill="url(#joint)"/>
+      <circle cx="178" cy="20" r="22" fill="#3cff4d" opacity="0.30" filter="url(#soft)" class="r-glow"/>
+      <circle cx="178" cy="20" r="11" fill="url(#tip)" class="r-glow"/>
+      <circle cx="174.5" cy="16.5" r="3.2" fill="#ffffff" opacity="0.9"/>
+
+      <!-- HEAD -->
+      <rect x="48" y="66" width="164" height="126" rx="34" fill="url(#bodyMetal)" stroke="#69747f" stroke-width="1.5"/>
+      <path d="M72 74 Q130 66 188 74" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.6" stroke-linecap="round"/>
+      <rect x="48" y="66" width="22" height="126" rx="34" fill="#000" opacity="0.06"/>
+      <rect x="190" y="66" width="22" height="126" rx="34" fill="#000" opacity="0.10"/>
+
+      <!-- side ear modules -->
+      <rect x="40" y="116" width="12" height="30" rx="6" fill="url(#joint)" stroke="#69747f" stroke-width="1"/>
+      <rect x="208" y="116" width="12" height="30" rx="6" fill="url(#joint)" stroke="#69747f" stroke-width="1"/>
+
+      <!-- FACE GLASS -->
+      <rect x="64" y="92" width="132" height="86" rx="24" fill="url(#faceGlass)" stroke="#05080c" stroke-width="1.5"/>
+      <path d="M74 100 Q130 92 186 100 Q150 112 74 112 Z" fill="#ffffff" opacity="0.05"/>
+
+      <!-- EYES -->
+      <circle cx="102" cy="132" r="33" fill="#3cff4d" opacity="0.28" filter="url(#soft)" class="r-glow"/>
+      <circle cx="160" cy="132" r="33" fill="#3cff4d" opacity="0.28" filter="url(#soft)" class="r-glow"/>
+      <circle cx="102" cy="132" r="26" fill="url(#eye)"/>
+      <circle cx="160" cy="132" r="26" fill="url(#eye)"/>
+      <circle cx="102" cy="132" r="26" fill="none" stroke="#0a5c1c" stroke-width="2" opacity="0.5"/>
+      <circle cx="160" cy="132" r="26" fill="none" stroke="#0a5c1c" stroke-width="2" opacity="0.5"/>
+      <ellipse cx="93" cy="122" rx="8" ry="6" fill="#ffffff" opacity="0.9"/>
+      <ellipse cx="151" cy="122" rx="8" ry="6" fill="#ffffff" opacity="0.9"/>
+      <circle cx="110" cy="143" r="3" fill="#eafff0" opacity="0.55"/>
+      <circle cx="168" cy="143" r="3" fill="#eafff0" opacity="0.55"/>
+
+      <!-- MOUTH grille -->
+      <rect x="106" y="160" width="48" height="11" rx="5.5" fill="#070c11"/>
+      <line x1="118" y1="160.5" x2="118" y2="170.5" stroke="#33414d" stroke-width="2"/>
+      <line x1="130" y1="160.5" x2="130" y2="170.5" stroke="#33414d" stroke-width="2"/>
+      <line x1="142" y1="160.5" x2="142" y2="170.5" stroke="#33414d" stroke-width="2"/>
+
+      <!-- NECK -->
+      <rect x="112" y="192" width="36" height="18" rx="4" fill="#aab4c0"/>
+      <rect x="112" y="192" width="36" height="6" rx="3" fill="#ffffff" opacity="0.4"/>
+      <rect x="112" y="204" width="36" height="6" rx="3" fill="#000" opacity="0.12"/>
+
+      <!-- shoulders -->
+      <circle cx="74" cy="226" r="13" fill="url(#joint)" stroke="#69747f" stroke-width="1"/>
+      <circle cx="186" cy="226" r="13" fill="url(#joint)" stroke="#69747f" stroke-width="1"/>
+
+      <!-- BODY -->
+      <rect x="66" y="208" width="128" height="116" rx="30" fill="url(#bodyMetal)" stroke="#69747f" stroke-width="1.5"/>
+      <path d="M88 216 Q130 209 172 216" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.5" stroke-linecap="round"/>
+      <rect x="66" y="208" width="20" height="116" rx="30" fill="#000" opacity="0.05"/>
+      <rect x="174" y="208" width="20" height="116" rx="30" fill="#000" opacity="0.10"/>
+
+      <!-- CHEST CORE -->
+      <rect x="96" y="236" width="68" height="56" rx="14" fill="#070c11" stroke="#0a5c1c" stroke-width="2"/>
+      <rect x="102" y="242" width="56" height="44" rx="9" fill="url(#screen)" opacity="0.95" class="r-glow"/>
+      <path d="M105 264 L116 264 L121 252 L130 278 L139 256 L145 264 L156 264" fill="none" stroke="#0a3d14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="110" cy="248" r="2.4" fill="#0a3d14"/>
+      <circle cx="150" cy="248" r="2.4" fill="#0a3d14"/>
+
+      <!-- LEFT ARM (down) -->
+      <path d="M70 232 Q44 248 40 276" stroke="url(#rod)" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <circle cx="40" cy="280" r="12" fill="url(#joint)" stroke="#69747f" stroke-width="1"/>
+
+      <!-- RIGHT ARM (waving) -->
+      <path d="M190 230 Q222 216 226 184" stroke="url(#rod)" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <circle cx="226" cy="178" r="13" fill="url(#joint)" stroke="#69747f" stroke-width="1"/>
+
+      <!-- FEET -->
+      <ellipse cx="104" cy="332" rx="16" ry="11" fill="url(#joint)" stroke="#69747f" stroke-width="1"/>
+      <ellipse cx="156" cy="332" rx="16" ry="11" fill="url(#joint)" stroke="#69747f" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="status-line">
+      <span class="live"><span class="dot"></span>ONLINE</span>
+      <span class="sep">/</span>
+      <span>Slovenia · Macedonia</span>
+      <span class="sep">/</span>
+      <span>Software Developer @ Ubiquity Robotics</span>
+    </div>
+    <h1>Anastasija&nbsp;Temova<br><span class="accent">builds systems</span> that stay legible.</h1>
+    <p class="tagline">Computer Science undergraduate. Robotics &amp; autonomous systems. Software &amp; systems engineer.</p>
+    <p class="lede">I design deterministic software where correctness, concurrency, and architectural clarity are first-class concerns — across robotics software, backend infrastructure, and simulation. The kind of systems that stay understandable as they scale.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#work">Explore the gallery <span class="arr">→</span></a>
+      <a class="btn btn-ghost" href="https://github.com/ATemova" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
+    </div>
+  </div>
+</header>
+
+<section style="padding-top:0">
+  <div class="wrap wrap-wide">
+    <div class="instruments">
+      <div class="inst"><div class="k">Focus</div><div class="v">Robotics software <small>/ ROS 2</small></div></div>
+      <div class="inst"><div class="k">Building toward</div><div class="v">Safety-critical <small>/ distributed</small></div></div>
+      <div class="inst"><div class="k">Core stack</div><div class="v">Python · C/C++ <small>/ FastAPI</small></div></div>
+      <div class="inst"><div class="k">Status</div><div class="v">Open to research <small>/ systems roles</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="eyebrow">Projects</div>
+    <h2 class="section-title">More from the workbench</h2>
+    <p class="section-sub">Robotics, simulation, distributed compute, and full-stack systems — each labelled by what it really is.</p>
+
+    <div class="grid">
+
+      <a class="card" href="https://github.com/ATemova/ros-scope" target="_blank" rel="noopener">
+        <div class="topic"><span class="ld"></span>/fleet/telemetry</div>
+        <h4>rosscope</h4>
+        <p>Live ROS 2 fleet telemetry with health analysis, 3D pose tracking, and a dashboard that runs from synthetic data to a real robot bridge.</p>
+        <div class="chips"><span class="chip">ROS 2</span><span class="chip">observability</span><span class="chip">real-time</span></div>
+        <span class="open">open repo <span class="arr">↗</span></span>
+      </a>
+
+      <a class="card" href="https://github.com/ATemova/Robot-Warehouse-Simulator" target="_blank" rel="noopener">
+        <div class="topic"><span class="ld"></span>/sim/warehouse</div>
+        <h4>Deterministic Multi-Robot Warehouse Simulation</h4>
+        <p>Research-oriented multi-agent framework with collision avoidance and deadlock handling for coordinated robot fleets.</p>
+        <div class="chips"><span class="chip">multi-agent</span><span class="chip">coordination</span><span class="chip">determinism</span></div>
+        <span class="open">open repo <span class="arr">↗</span></span>
+      </a>
+
+      <a class="card" href="https://github.com/ATemova/ros1-ros2-mapping-comparison" target="_blank" rel="noopener">
+        <div class="topic"><span class="ld"></span>/ros/mapping-bench</div>
+        <h4>ROS 1 vs ROS 2 Mapping Comparison</h4>
+        <p>System-level empirical comparison of ROS 1 and ROS 2 mapping pipelines on a real mobile robot, under controlled, repeatable conditions.</p>
+        <div class="chips"><span class="chip">ROS 1/2</span><span class="chip">SLAM</span><span class="chip">benchmarking</span></div>
+        <span class="open">open repo <span class="arr">↗</span></span>
+      </a>
+
+      <a class="card" href="https://github.com/Plant-Monitoring/main/tree/main" target="_blank" rel="noopener">
+        <div class="topic"><span class="ld"></span>/edge/plant-monitor</div>
+        <h4>Plant Monitor</h4>
+        <p>Monitors and classifies light conditions for plant health — STM32 sensors, a FastAPI backend, and a TensorFlow/Keras model.</p>
+        <div class="chips"><span class="chip">STM32</span><span class="chip">FastAPI</span><span class="chip">TensorFlow</span></div>
+        <span class="open">open repo <span class="arr">↗</span></span>
+      </a>
+
+      <a class="card" href="https://github.com/ATemova/Programming-III-Project-Heat-Simulation" target="_blank" rel="noopener">
+        <div class="topic"><span class="ld"></span>/compute/heat-sim</div>
+        <h4>Heat Distribution Simulation</h4>
+        <p>Sequential, parallel, and distributed 2D heat simulation in Java, with performance benchmarking across execution models.</p>
+        <div class="chips"><span class="chip">Java</span><span class="chip">parallel</span><span class="chip">distributed</span></div>
+        <span class="open">open repo <span class="arr">↗</span></span>
+      </a>
+
+      <a class="card" href="https://github.com/ATemova/face-recog-cat-dog" target="_blank" rel="noopener">
+        <div class="topic"><span class="ld"></span>/ml/animal-faces</div>
+        <h4>Animal Faces Recognition</h4>
+        <p>Image classification on a Kaggle dataset using supervised learning — a data-mining &amp; machine-learning study.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">supervised ML</span><span class="chip">Kaggle</span></div>
+        <span class="open">open repo <span class="arr">↗</span></span>
+      </a>
+
+      <a class="card" href="https://github.com/ATemova/sys3-project" target="_blank" rel="noopener">
+        <div class="topic"><span class="ld"></span>/web/bookflow</div>
+        <h4>BookFlow</h4>
+        <p>Full-stack library management system — React front end, Node.js services, and a MySQL data layer.</p>
+        <div class="chips"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">MySQL</span></div>
+        <span class="open">open repo <span class="arr">↗</span></span>
+      </a>
+
+      <a class="card" href="https://github.com/zstoimchev/KeepTrack/tree/main" target="_blank" rel="noopener">
+        <div class="topic"><span class="ld"></span>/web/keeptrack</div>
+        <h4>KeepTrack</h4>
+        <p>Collaborative system focused on structured task and data management, built as a team project.</p>
+        <div class="chips"><span class="chip">full-stack</span><span class="chip">collaboration</span></div>
+        <span class="open">open repo <span class="arr">↗</span></span>
+      </a>
+
+      <a class="card" href="https://github.com/ATemova/FAMNIT-Hackathon-3.0" target="_blank" rel="noopener">
+        <div class="topic"><span class="ld"></span>/event/famnit-3.0</div>
+        <h4>FAMNIT Hackathon 3.0 · 2024</h4>
+        <p>Project built at the University of Primorska hackathon — fast-turnaround prototyping under time pressure.</p>
+        <div class="chips"><span class="chip">hackathon</span><span class="chip">prototype</span></div>
+        <span class="open">open repo <span class="arr">↗</span></span>
+      </a>
+
+      <a class="card" href="https://github.com/christymanthara/Dragonborn" target="_blank" rel="noopener">
+        <div class="topic"><span class="ld"></span>/event/dragonhack-25</div>
+        <h4>DragonHack · 2025</h4>
+        <p>A 24-hour competitive hackathon build — scoping and shipping a working project against the clock.</p>
+        <div class="chips"><span class="chip">24h build</span><span class="chip">team</span></div>
+        <span class="open">open repo <span class="arr">↗</span></span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+  <div class="wrap">
+    <div class="eyebrow">Technical surface · Skills</div>
+    <h2 class="section-title">Stack &amp; tooling</h2>
+    <p class="section-sub">From ROS 2 distributed systems down to embedded C — the surface I build across.</p>
+
+    <div class="matrix">
+      <div class="mrow">
+        <div class="mh"><span class="ix">01</span>Robotics &amp; distributed systems</div>
+        <div class="items"><span>ROS 2</span><span>Gazebo</span><span>OpenRMF</span><span>RViz</span><span>Zenoh</span></div>
+      </div>
+      <div class="mrow">
+        <div class="mh"><span class="ix">02</span>Backend &amp; APIs</div>
+        <div class="items"><span>FastAPI</span><span>Node.js</span><span>Keycloak</span><span>Nginx</span><span>npm</span></div>
+      </div>
+      <div class="mrow">
+        <div class="mh"><span class="ix">03</span>Languages</div>
+        <div class="items"><span>Python</span><span>C</span><span>C++</span><span>Java</span><span>C#</span><span>Kotlin</span><span>Swift</span><span>OCaml</span></div>
+      </div>
+      <div class="mrow">
+        <div class="mh"><span class="ix">04</span>Data &amp; databases</div>
+        <div class="items"><span>MongoDB</span><span>MySQL</span><span>TimescaleDB</span><span>Redis</span><span>Jupyter</span></div>
+      </div>
+      <div class="mrow">
+        <div class="mh"><span class="ix">05</span>DevOps &amp; infra</div>
+        <div class="items"><span>Docker</span><span>Kubernetes</span><span>Azure</span><span>Git</span><span>GitLab</span></div>
+      </div>
+      <div class="mrow">
+        <div class="mh"><span class="ix">06</span>Systems &amp; networking</div>
+        <div class="items"><span>Linux</span><span>Arch</span><span>Bash</span><span>Embedded C</span></div>
+      </div>
+      <div class="mrow">
+        <div class="mh"><span class="ix">07</span>Frontend</div>
+        <div class="items"><span>React</span><span>TypeScript</span><span>JavaScript</span><span>Three.js</span><span>Figma</span></div>
+      </div>
+      <div class="mrow">
+        <div class="mh"><span class="ix">08</span>Simulation &amp; modeling</div>
+        <div class="items"><span>Ursina</span><span>OpenSCAD</span><span>Gazebo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">Foundations &amp; direction</div>
+    <h2 class="section-title">What grounds the work</h2>
+    <div class="duo">
+      <div class="info-panel">
+        <h3>CS foundations</h3>
+        <ul>
+          <li>Data structures &amp; algorithms</li>
+          <li>Operating systems &amp; concurrency</li>
+          <li>Computer networks</li>
+          <li>Distributed systems</li>
+          <li>Database systems &amp; data modeling</li>
+          <li>Software architecture &amp; design patterns</li>
+        </ul>
+      </div>
+      <div class="info-panel">
+        <h3>Research &amp; technical interests</h3>
+        <ul>
+          <li>Multi-agent systems &amp; coordination</li>
+          <li>Robotics software architectures</li>
+          <li>Deterministic system design</li>
+          <li>Distributed task scheduling</li>
+          <li>Simulation &amp; modeling</li>
+          <li>Human–robot interaction</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-panel" style="margin-top:18px">
+      <h3>Long-term vision</h3>
+      <p style="color:var(--mute);margin:0">I'm building deep expertise in systems-level engineering and robotics software — pairing theoretical foundations with real-world implementation. The goal is to contribute to robust, scalable, safety-critical systems in robotics and distributed environments.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <div class="eyebrow" style="justify-content:center">Open to · research collabs · systems roles</div>
+      <h2>Let's build something that holds up.</h2>
+      <p>Robotics &amp; autonomous-systems research, backend / systems engineering, or research-driven software development — I'd be glad to talk.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:temanastasa@gmail.com">Email me <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/anastasija-temova-558073212/" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
+        <a class="btn btn-ghost" href="https://github.com/ATemova" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="yr"></span> Anastasija Temova · Slovenia</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
